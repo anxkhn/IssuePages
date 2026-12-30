@@ -16,7 +16,7 @@ Here's the revised markdown with proper hyperlinks and grammar fixes:
 
 2. **Wait for GitHub Actions**: Once you create an issue, GitHub Actions will pick it up and initiate the process of generating the webpage. You can monitor the progress in the [Actions tab](https://github.com/anxkhn/issuepages/actions).
 
-3. **Check the Webpage**: After a few moments, you can view the generated webpage by visiting the repository's [GitHub Pages URL](https://anxkhn.xyz/issuepages).
+3. **Check the Webpage**: After a few moments, you can view the generated webpage by visiting the repository's GitHub Pages URL.
 
 4. **Optional: Try It Yourself**: If you want to try it yourself, clone the repository. Occasionally, you may encounter issues with workflows, especially in new repositories. Workflows may only have the "Read" permission by default. To resolve this issue, go to Settings > Actions > General > Workflow permissions and choose "Read and write" permissions.
 
