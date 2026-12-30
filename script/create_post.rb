@@ -1,5 +1,7 @@
 # create_post.rb
 
+require "json"
+
 # Ensure the correct number of command-line arguments are provided
 unless ARGV.length == 2
   puts "Usage: ruby create_post.rb <title> <body>"
@@ -14,14 +16,14 @@ body = ARGV[1]
 date = Time.now.strftime("%Y-%m-%d")
 
 # Generate a unique filename for the post based on the title
-# Replace spaces with dashes and convert to lowercase
-filename = "#{date}-#{title.downcase.strip.gsub(' ', '-')}.md"
+# Lowercase letters and digits only, everything else becomes a dash
+filename = "#{date}-#{title.downcase.gsub(/[^a-z0-9]+/, '-').gsub(/\A-|-\z/, '')}.md"
 
 # Construct the post content with front matter and body
 post_content = <<~POST
   ---
   layout: post
-  title: "#{title}"
+  title: #{title.to_json}
   ---
   
   #{body}

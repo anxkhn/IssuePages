@@ -28,6 +28,8 @@ concurrency:
 jobs:
   # Build job
   build:
+    # Only the owner can publish a post.
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -39,8 +41,11 @@ jobs:
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
       - name: Create Post from Issue
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
-          ruby script/create_post.rb "${{ github.event.issue.title }}" "${{ github.event.issue.body }}"
+          ruby script/create_post.rb "$ISSUE_TITLE" "$ISSUE_BODY"
       - name: Commit and Push Changes
         run: |
           git config --global user.name "${{ github.actor }}"
